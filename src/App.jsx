@@ -1,74 +1,36 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route } from "react-router-dom";
 
-import ScrollToTop from './components/ScrollToTop'
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import AboutUs from "./components/AboutUs";
+import BestSellers from "./components/BestSellers";
+import Catalog from "./components/Catalog";
+import Footer from "./components/Footer";
 
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Treatments from './components/Treatments'
-import WhyUs from './components/WhyUs'
-import FeaturedBox from './components/FeaturedBox'
-import HowWeWork from './components/HowWeWork'
-import Testimonials from './components/Testimonials'
-import BlogSection from './components/BlogSection'
-import Location from './components/Location'
-import ContactSection from './components/ContactSection'
-import Footer from './components/Footer'
-import AllTreatments from './components/AllTreatments'
-import Legal from './pages/Legal'
+import VestidosConjuntos from "./pages/VestidosConjuntos";
 
 const Home = () => (
   <>
-    <div className="relative">
-      <Navbar />
-      <Hero />
-    </div>
-
-    <Treatments />
-    <WhyUs />
-    <FeaturedBox />
-    <HowWeWork />
-    <Testimonials />
-    <BlogSection />
-    <Location />
-    <ContactSection />
-    <Footer />
+    <Hero />
+    <AboutUs />
+    <BestSellers />
+    <Catalog />
   </>
-)
+);
 
 function App() {
   return (
-    <main className="bg-white text-black">
-
-      {/* 🔥 ESTO ES LO IMPORTANTE */}
-      <ScrollToTop />
+    <>
+      <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
-
-        <Route
-          path="/tratamientos"
-          element={
-            <>
-              <Navbar />
-              <AllTreatments />
-              <Footer />
-            </>
-          }
-        />
-
-        <Route
-          path="/legal"
-          element={
-            <>
-              <Navbar />
-              <Legal />
-              <Footer />
-            </>
-          }
-        />
+        <Route path="/catalogo/vestidos-conjuntos" element={<VestidosConjuntos />} />
       </Routes>
-    </main>
-  )
+
+      <Footer />
+    </>
+  );
 }
 
-export default App
+export default App;

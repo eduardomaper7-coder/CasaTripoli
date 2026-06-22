@@ -1,128 +1,233 @@
-const Hero = () => {
-  const whatsappNumber = '34678518914'
-  const whatsappMessage = encodeURIComponent(
-    'Hola, quiero pedir cita en Clínica Dental Dra. Anna Tavarone.'
-  )
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+import heroImage from "../assets/hero-model.png";
 
+export default function Hero() {
   return (
-    <section
-      id="inicio"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden"
-      style={{
-        backgroundImage: "url('/hero-dentista-usera.png')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: isMobile ? 'scroll' : 'fixed',
-      }}
-    >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-green-900/45"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-green-700/20 via-green-800/35 to-green-950/75"></div>
+    <>
+      <style>
+        {`
+          .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(
+              135deg,
+              #0f172a 0%,
+              #7f1d1d 50%,
+              #dc2626 100%
+            );
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-top: 85px;
+          }
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pb-12 pt-24 text-center sm:pb-16 sm:pt-28">
-        
-        {/* Título superior */}
-        <div className="mb-4 flex flex-col items-center sm:mb-6">
-          <span className="text-lg font-light tracking-widest text-white/80 sm:text-2xl">
-            CLÍNICA DENTAL EN USERA
-          </span>
+          .hero__overlay {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+            filter: blur(50px);
+          }
 
-          <span className="text-2xl font-extrabold tracking-wide text-white sm:text-3xl md:text-4xl">
-            Dra. Anna Tavarone
-          </span>
-        </div>
+          .hero__container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+          }
 
-        {/* H1 */}
-        <h1 className="max-w-4xl text-3xl font-extrabold leading-tight text-white sm:text-5xl md:text-7xl">
-          Dentista en Usera con 30 años de experiencia
-        </h1>
+          .hero__badge {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-weight: 600;
+          }
 
-        {/* Texto (oculto en móvil) */}
-        <p className="mt-6 hidden max-w-3xl text-lg leading-9 text-white/90 sm:block sm:text-xl">
-          Clínica Dental Dra. Anna Tavarone. Cuidamos tu salud bucodental con
-          tratamientos personalizados, atención cercana y un equipo profesional
-          acreditado por más de 30 años en Usera.
-        </p>
+          .hero__content h1 {
+            color: white;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 20px;
+          }
 
-        {/* Badges */}
-        <div className="mt-6 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:gap-3">
-          <span className="rounded-full bg-white/95 px-5 py-2 text-sm font-bold text-green-700 shadow-lg sm:px-6 sm:py-3 sm:text-base">
-            Radiografía y presupuesto gratis
-          </span>
+          .hero__content h1 span {
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #f8fafc;
+            font-weight: 400;
+            line-height: 1.4;
+          }
 
-          <span className="rounded-full bg-white/95 px-5 py-2 text-sm font-bold text-green-700 shadow-lg sm:px-6 sm:py-3 sm:text-base">
-            30 años en Usera
-          </span>
-        </div>
+          .hero__content p {
+            color: #e5e7eb;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 650px;
+          }
 
-        {/* BOTONES (clave móvil) */}
-        <div className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row">
+          .hero__buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+          }
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-3 rounded-xl bg-green-500 px-6 py-4 text-base font-extrabold text-white shadow-xl transition hover:bg-green-600 sm:w-auto sm:px-8 sm:text-lg"
-            aria-label="Pedir cita por WhatsApp"
-          >
+          .btn {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: .3s;
+          }
+
+          .btn-primary {
+            background: white;
+            color: #7f1d1d;
+          }
+
+          .btn-primary:hover {
+            transform: translateY(-3px);
+          }
+
+          .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+          }
+
+          .hero__stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 50px;
+          }
+
+          .hero__stats h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 5px;
+          }
+
+          .hero__stats span {
+            color: #d1d5db;
+          }
+
+          .hero__image {
+            display: flex;
+            justify-content: center;
+          }
+
+          .hero__image img {
+            width: 100%;
+            max-width: 550px;
+            height: 650px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,.35);
+          }
+
+          @media (max-width: 1000px) {
+            .hero__container {
+              grid-template-columns: 1fr;
+              text-align: center;
+            }
+
+            .hero__buttons {
+              justify-content: center;
+            }
+
+            .hero__stats {
+              justify-content: center;
+              flex-wrap: wrap;
+            }
+
+            .hero__image img {
+              height: 450px;
+            }
+          }
+
+          @media (max-width: 600px) {
+            .hero__buttons {
+              flex-direction: column;
+            }
+
+            .btn {
+              width: 100%;
+            }
+          }
+        `}
+      </style>
+
+      <section className="hero">
+        <div className="hero__overlay"></div>
+
+        <div className="hero__container">
+          <div className="hero__content">
+            <span className="hero__badge">
+              Mayorista de ropa económica en Tenerife
+            </span>
+
+            <h1>
+              Casa Tripoli
+              <span>
+                Moda al por mayor con precios competitivos para tu negocio
+              </span>
+            </h1>
+
+            <p>
+              Más variedad, más stock y mejores oportunidades para tiendas,
+              bazares y revendedores. Encuentra ropa económica con la mejor
+              relación calidad-precio.
+            </p>
+
+            <div className="hero__buttons">
+              <button className="btn btn-primary">
+                Ver Catálogo
+              </button>
+
+              <button className="btn btn-secondary">
+                Contactar
+              </button>
+            </div>
+
+            <div className="hero__stats">
+              <div>
+                <h3>+500</h3>
+                <span>Referencias</span>
+              </div>
+
+              <div>
+                <h3>Mayorista</h3>
+                <span>Precios bajos</span>
+              </div>
+
+              <div>
+                <h3>Tenerife</h3>
+                <span>Distribución local</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero__image">
             <img
-              src="/whatsapp.png"
-              alt=""
-              className="h-6 w-6 sm:h-7 sm:w-7"
-              aria-hidden="true"
+              src={heroImage}
+              alt="Moda al por mayor Casa Tripoli"
             />
-            Pedir cita por WhatsApp
-          </a>
-
-          <a
-            href="tel:914763069"
-            className="flex w-full items-center justify-center rounded-xl bg-white/95 px-6 py-4 text-base font-extrabold text-green-700 shadow-xl transition hover:bg-white sm:w-auto sm:px-8 sm:text-lg whitespace-nowrap"
-            aria-label="Llamar a Clínica Dental Dra. Anna Tavarone"
-          >
-            Llamar ahora
-          </a>
-
+          </div>
         </div>
-
-        {/* Link servicios */}
-        <a
-          href="#servicios"
-          className="mt-5 hidden items-center rounded-xl border border-white px-8 py-4 text-lg font-semibold text-white transition hover:bg-white hover:text-green-700 sm:inline-flex"
-        >
-          Ver tratamientos dentales
-        </a>
-
-        {/* Scroll */}
-        <a
-          href="#servicios"
-          className="mt-12 hidden flex-col items-center text-base font-medium text-white sm:inline-flex"
-        >
-          Descubre más
-          <span className="mt-2 text-2xl">⌄</span>
-        </a>
-      </div>
-
-      {/* BOTÓN WHATSAPP FLOTANTE */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-2xl transition hover:scale-110 hover:bg-green-600 sm:h-16 sm:w-16"
-        aria-label="Escribir por WhatsApp"
-      >
-        <img
-          src="/whatsapp.png"
-          alt="WhatsApp"
-          className="h-8 w-8 sm:h-10 sm:w-10"
-        />
-      </a>
-
-    </section>
-  )
+      </section>
+    </>
+  );
 }
-
-export default Hero

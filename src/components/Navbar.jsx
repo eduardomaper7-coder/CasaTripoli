@@ -1,64 +1,154 @@
-const Navbar = () => {
+import React from "react";
+
+export default function Navbar() {
   return (
     <>
-      <div className="fixed top-0 z-50 w-full bg-green-700 text-white">
-  <div className="mx-auto flex max-w-7xl items-center justify-center px-3 py-1 text-center text-[11px] sm:text-sm">
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=C.+de+Nicolás+Sánchez+4+1º+Izquierda+Usera+28026+Madrid"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="truncate hover:underline"
-    >
-      📍 C. de Nicolás Sánchez, 4, 1º Izquierda, Usera, 28026 Madrid
-    </a>
-  </div>
-</div>
+      <style>
+        {`
+          .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-bottom: 1px solid #f1f5f9;
+          }
 
-      <header className="fixed left-0 top-[24px] z-40 w-full border-b border-black/10 bg-white/95 backdrop-blur-md sm:top-[28px]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <a href="#inicio" className="flex min-w-0 items-center">
-            <div className="max-w-[170px] leading-tight">
-              <span className="block text-xs font-extrabold text-green-700 md:hidden">
-                Clínica Dental
-              </span>
-              <span className="block text-[11px] font-semibold text-green-600 md:hidden">
-                Dra. Anna Tavarone
-              </span>
+          .navbar__logo {
+            display: flex;
+            align-items: center;
+            width: 220px;
+            height: 60px;
+          }
 
-              <span className="hidden text-sm font-extrabold text-green-700 md:block md:text-xl">
-                CLÍNICA DENTAL
-              </span>
-              <span className="hidden text-sm font-semibold text-green-600 md:block">
-                Dra. Anna Tavarone
-              </span>
-            </div>
+          .navbar__logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+          }
+
+          .navbar__logo-placeholder {
+            font-size: 28px;
+            font-weight: 800;
+            color: #991b1b;
+            letter-spacing: -1px;
+          }
+
+          .navbar__menu {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+          }
+
+          .navbar__menu a {
+            text-decoration: none;
+            color: #111827;
+            font-weight: 600;
+            font-size: 15px;
+            transition: .25s;
+          }
+
+          .navbar__menu a:hover {
+            color: #991b1b;
+          }
+
+          .navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+          }
+
+          .navbar__catalog {
+            text-decoration: none;
+            color: #111827;
+            font-weight: 600;
+          }
+
+          .navbar__button {
+            background: #991b1b;
+            color: white;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: .25s;
+          }
+
+          .navbar__button:hover {
+            background: #7f1d1d;
+            transform: translateY(-2px);
+          }
+
+          .navbar__mobile {
+            display: none;
+          }
+
+          @media (max-width: 992px) {
+
+            .navbar {
+              padding: 0 20px;
+            }
+
+            .navbar__menu {
+              display: none;
+            }
+
+            .navbar__catalog {
+              display: none;
+            }
+
+            .navbar__button {
+              padding: 12px 18px;
+              font-size: 14px;
+            }
+
+            .navbar__logo {
+              width: 180px;
+            }
+          }
+        `}
+      </style>
+
+      <header className="navbar">
+        <div className="navbar__logo">
+          {/* CAMBIA POR TU LOGO */}
+          {/* <img src="/logo.png" alt="Casa Tripoli" /> */}
+
+          <div className="navbar__logo-placeholder">
+            Casa Tripoli
+          </div>
+        </div>
+
+        <nav className="navbar__menu">
+          <a href="/">Inicio</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#mujer">Mujer</a>
+          <a href="#hombre">Hombre</a>
+          <a href="#infantil">Infantil</a>
+          <a href="#ofertas">Ofertas</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div className="navbar__actions">
+          <a href="#catalogo" className="navbar__catalog">
+            Ver catálogo
           </a>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            <a href="/#inicio" className="text-base font-semibold text-black hover:text-green-600">
-              Inicio
-            </a>
-            <a href="/#servicios" className="text-base font-semibold text-black hover:text-green-600">
-              Tratamientos
-            </a>
-            <a href="/#tarifas" className="text-base font-semibold text-black hover:text-green-600">
-              Precios
-            </a>
-            <a href="/#contacto" className="text-base font-semibold text-black hover:text-green-600">
-              Contacto
-            </a>
-          </nav>
-
           <a
-            href="tel:914763069"
-            className="whitespace-nowrap rounded-lg bg-green-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-green-700 md:px-5 md:py-2.5 md:text-sm"
+            href="https://wa.me/34600000000"
+            className="navbar__button"
           >
-            📞 <span className="hidden md:inline">Llama al</span> 914 76 30 69
+            WhatsApp
           </a>
         </div>
       </header>
     </>
-  )
+  );
 }
-
-export default Navbar
